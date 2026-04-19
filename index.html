@@ -599,6 +599,9 @@ body.light .form-input, body.light .form-select { background: var(--bg3); }
             <span>🔗</span> Sincronizar Historial
           </button>
         </div>
+        <div style="margin-top:6px;">
+          <button class="btn-ghost" style="width:100%;background:rgba(251,113,133,0.08);color:var(--rose);border:1px solid rgba(251,113,133,0.2);padding:10px;border-radius:12px;font-weight:600;font-size:13px;" onclick="forceResync()">🔄 Forzar re-sync completo (borra y reimporta)</button>
+        </div>
         <div id="cfg-api-msg" style="display:none;margin-top:10px;font-size:12px;padding:10px 12px;border-radius:8px;"></div>
       </div>
 
@@ -1384,10 +1387,10 @@ async function syncFromTradingHub() {
       saveState();
       renderTrading();
       renderDashboard();
-      updateHubBanner(); // Update banner status if needed
-      showToast(`✅ ${added} días importados de Trading Hub`);
+      updateHubBanner();
+      showToast(`✅ ${added} días actualizados de Trading Hub`);
     } else {
-      showToast('✅ Ya estabas al día. No hay logs nuevos.');
+      showToast('✅ Ya estabas al día. No hay cambios.');
     }
 
   } catch (e) {
@@ -1402,7 +1405,17 @@ async function syncFromTradingHub() {
   }
 }
 
+async function forceResync() {
+  if (!confirm('¿Borrar todos los datos importados del Trading Hub y reimportar desde Firestore?')) return;
+  // Delete all th_ entries
+  state.entries = state.entries.filter(e => !e.id.startsWith('th_'));
+  saveState();
+  showToast('🗑 Datos antiguos borrados. Reimportando...');
+  await syncFromTradingHub();
+}
+
 function updateHubBanner() {
+
   const banner = document.getElementById('hub-sync-banner');
   if (banner) banner.style.display = state.hubStartDate ? 'block' : 'none';
   const status = document.getElementById('hub-api-status');
