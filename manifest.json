@@ -1,0 +1,16 @@
+{
+  "name": "PasivoApp — Ingresos Pasivos",
+  "short_name": "PasivoApp",
+  "description": "Registra, planifica y maximiza tus ingresos pasivos hacia los €200–500/mes",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A1628",
+  "theme_color": "#0A1628",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["finance", "productivity"],
+  "lang": "es"
+}

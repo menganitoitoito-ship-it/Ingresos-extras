@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F2D5A"/>
+      <stop offset="100%" style="stop-color:#1B6B3A"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5C842"/>
+      <stop offset="100%" style="stop-color:#E8A010"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  <circle cx="96" cy="88" r="48" fill="none" stroke="url(#coin)" stroke-width="8" stroke-dasharray="220 80" stroke-linecap="round"/>
+  <circle cx="96" cy="88" r="32" fill="url(#coin)" opacity="0.15"/>
+  <text x="96" y="100" font-family="Georgia, serif" font-size="40" font-weight="bold" fill="url(#coin)" text-anchor="middle">€</text>
+  <text x="96" y="158" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#7EC8A4" text-anchor="middle" letter-spacing="2">PASIVO</text>
+</svg>

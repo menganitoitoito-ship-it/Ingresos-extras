@@ -1,0 +1,80 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bitget-proxy",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "bitget-proxy"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.bitget.com{{$node[\"Webhook\"].json[\"body\"][\"path\"]}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "ACCESS-KEY",
+              "value": "={{$node[\"Webhook\"].json[\"body\"][\"apiKey\"]}}"
+            },
+            {
+              "name": "ACCESS-SIGN",
+              "value": "={{$node[\"Webhook\"].json[\"body\"][\"sign\"]}}"
+            },
+            {
+              "name": "ACCESS-TIMESTAMP",
+              "value": "={{$node[\"Webhook\"].json[\"body\"][\"timestamp\"]}}"
+            },
+            {
+              "name": "ACCESS-PASSPHRASE",
+              "value": "={{$node[\"Webhook\"].json[\"body\"][\"apiPass\"]}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": "={{$node[\"Webhook\"].json[\"body\"][\"method\"] !== 'GET'}}",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "={{$node[\"Webhook\"].json[\"body\"][\"body\"]}}",
+              "value": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
